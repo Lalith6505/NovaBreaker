@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBreaker Arcade — 60fps Brick Blast &amp; Boss Breaker</title>
+  <meta name="description" content="NovaBreaker Arcade brings fast 60fps brick-breaker gameplay, Nova Blast overdrive, 7 cyber capsules, and Sentinel Boss fights completely offline with zero ads." />
+  <link rel="icon" type="image/png" href="assets/icon_512.png" />
+  <style>
+    :root {
+      --bg: #090b1a;
+      --surface: #121632;
+      --card: #1a2048;
+      --border: #2d3870;
+      --cyan: #38bdf8;
+      --gold: #fbbf24;
+      --rose: #f43f5e;
+      --emerald: #34d399;
+      --orange: #fb923c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #15214a 0%, var(--bg) 62%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 11, 26, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--cyan);
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .nav-links { display: flex; gap: 20px; font-weight: 600; font-size: 0.95rem; flex-wrap: wrap; }
+    .hero {
+      padding: 56px 0 42px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+    h1 span { color: var(--cyan); }
+    .lead { color: var(--muted); font-size: 1.08rem; margin: 0 0 26px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--cyan); color: var(--bg); }
+    .btn-secondary { border: 1.5px solid var(--border); color: var(--text); background: var(--surface); }
+    .hero-banner {
+      width: 100%;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+    }
+    section { padding: 48px 0; }
+    h2 { font-size: 1.85rem; margin: 0 0 10px; color: var(--gold); }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .c-cyan { color: var(--cyan); }
+    .c-orange { color: var(--orange); }
+    .c-rose { color: var(--rose); }
+    .c-mint { color: var(--emerald); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .shot {
+      width: 100%;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="assets/icon_512.png" alt="NovaBreaker Icon" />
+        <span>NovaBreaker Arcade</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Arsenal</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <span class="pill">60FPS ARCADE • ZERO ADS • 100% OFFLINE</span>
+        <h1>Classic Brick Smash, <span>Supercharged</span> with Nova Blast.</h1>
+        <p class="lead">
+          Pilot the Cyber Vaus across 12 handcrafted sectors, Endless survival waves, and Boss Rush encounters.
+          Catch 7 cyber power capsules, chain x8 combos, and trigger <strong>Nova Overdrive</strong> piercing orbs!
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#features">Explore Arsenal</a>
+          <a class="btn btn-secondary" href="privacy-policy.html">Read Privacy Policy</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-banner" src="assets/banner_1024x500.png" alt="NovaBreaker Arcade Banner" />
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Arcade Systems &amp; Features</h2>
+      <p class="sub">Crisp angle-physics rebounds, multi-HP armor bricks, chain bombs, and pure low-latency chiptune audio.</p>
+      <div class="grid">
+        <div class="card">
+          <h3 class="c-orange">Nova Blast Overdrive</h3>
+          <p>Charge your reactor to 100% via chained brick impacts, then unleash blazing Plasma balls that punch right through defenses.</p>
+        </div>
+        <div class="card">
+          <h3 class="c-rose">Sentinel &amp; Omega Bosses</h3>
+          <p>Confront moving armored Boss Guardians on Sectors 6 &amp; 12 while weaving around downward pulse bolts.</p>
+        </div>
+        <div class="card">
+          <h3 class="c-cyan">7 Catchable Cyber Capsules</h3>
+          <p>Collect Expand, Triple Multi-Ball, Twin Lasers, Plasma Pierce, Safety Floor, Slow Warp, and +1 Core Life upgrades.</p>
+        </div>
+        <div class="card">
+          <h3 class="c-mint">Zero Ads, Pure Privacy</h3>
+          <p>Runs locally with zero internet permission, zero stamina waits, and local-only high score leaderboards.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>Inside the Neon Arena</h2>
+      <p class="sub">Choose between Cyber Void, Solar Flare, and Emerald Grid visual palettes across 3 physics speeds.</p>
+      <div class="gallery">
+        <img class="shot" src="assets/screenshot_01_hangar.png" alt="Sector Hangar" />
+        <img class="shot" src="assets/screenshot_02_arcade_play.png" alt="Arcade Brick Smash" />
+        <img class="shot" src="assets/screenshot_03_boss_battle.png" alt="Omega Core Boss" />
+        <img class="shot" src="assets/screenshot_04_records.png" alt="Records and Capsule Guide" />
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2027 Eng. Lalith Prasanna Madanayake • Sisaara Engineers Private Limited (Colombo, Sri Lanka)</div>
+      <div>
+        <a href="privacy-policy.html">Privacy Policy</a> &nbsp;•&nbsp;
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
